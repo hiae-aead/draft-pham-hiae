@@ -822,7 +822,8 @@ Usage constraints:
 
 It is important to note that the encryption security assumes the attacker cannot successfully forge messages through repeated trials {{HiAE-Clarification}}.
 
-Regarding keystream bias attacks, analysis shows that at least 150-bit security is guaranteed by HiAE.
+A known statistical attack can distinguish HiAE's output from random data, but requires an impractical amount of known plaintext and ciphertext.
+This result does not establish a key-recovery or forgery attack.
 
 Finally, HiAE is assumed to be secure against key-committing attacks at the birthday bound security level (64 bits), but it is not secure in the context-committing setting.
 
@@ -841,11 +842,11 @@ HiAE is assumed to be secure against the following attacks:
 5. State-Recovery Attack:
     * Guess-and-Determine Attack: The time complexity of the guess-and-determine attack cannot be lower than 2<sup>256</sup>.
     * Algebraic Attack: The system of equations to recover HiAE states cannot be solved with time complexity lower than 2<sup>256</sup>.
-6. Linear Bias: At least 150-bit security against statistical attacks.
+6. Linear Bias: The attack described in {{classic-setting}} requires an impractical amount of data.
 7. Key-Committing Attacks: Secure in the FROB, CMT-1, and CMT-2 models at the birthday bound security level.
 8. Context-Committing Attacks: Security is not claimed in the CMT-3 model.
 
-The details of the cryptanalysis can be found in the paper {{HiAE}}.
+The original cryptanalysis can be found in the paper {{HiAE}}.
 
 # Implementation Considerations
 
@@ -1683,3 +1684,4 @@ Tag:        45178cd06ef0a8bed8e9082fe49ec818
 The HiAE algorithm leverages the AES permutation invented by Joan Daemen and Vincent Rijmen.
 
 We would like to thank Samuel Lucas for his review of the draft.
+We thank Andrei Abramov for reporting a 17-step linear trail and its implications for keystream bias.
