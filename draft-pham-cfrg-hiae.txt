@@ -5,10 +5,10 @@
 Network Working Group                                           F. Denis
 Internet-Draft                                               Fastly Inc.
 Intended status: Standards Track                                 P. Pham
-Expires: 29 March 2027                                         L. Prabel
+Expires: 5 May 2027                                            L. Prabel
                                                                   S. Sun
                                                                   Huawei
-                                                       25 September 2026
+                                                         1 November 2026
 
 
               The HiAE Authenticated Encryption Algorithm
@@ -44,7 +44,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 29 March 2027.
+   This Internet-Draft will expire on 5 May 2027.
 
 Copyright Notice
 
@@ -918,8 +918,10 @@ Table of Contents
    attacker cannot successfully forge messages through repeated trials
    [HiAE-Clarification].
 
-   Regarding keystream bias attacks, analysis shows that at least
-   150-bit security is guaranteed by HiAE.
+   A known statistical attack can distinguish HiAE’s output from random
+   data, but requires an impractical amount of known plaintext and
+   ciphertext.  This result does not establish a key-recovery or forgery
+   attack.
 
    Finally, HiAE is assumed to be secure against key-committing attacks
    at the birthday bound security level (64 bits), but it is not secure
@@ -955,8 +957,8 @@ Table of Contents
        *  Algebraic Attack: The system of equations to recover HiAE
           states cannot be solved with time complexity lower than 2^256.
 
-   6.  Linear Bias: At least 150-bit security against statistical
-       attacks.
+   6.  Linear Bias: The attack described in Section 6.1 requires an
+       impractical amount of data.
 
    7.  Key-Committing Attacks: Secure in the FROB, CMT-1, and CMT-2
        models at the birthday bound security level.
@@ -964,7 +966,7 @@ Table of Contents
    8.  Context-Committing Attacks: Security is not claimed in the CMT-3
        model.
 
-   The details of the cryptanalysis can be found in the paper [HiAE].
+   The original cryptanalysis can be found in the paper [HiAE].
 
 7.  Implementation Considerations
 
@@ -1878,7 +1880,9 @@ Acknowledgments
    The HiAE algorithm leverages the AES permutation invented by Joan
    Daemen and Vincent Rijmen.
 
-   We would like to thank Samuel Lucas for his review of the draft.
+   We would like to thank Samuel Lucas for his review of the draft.  We
+   thank Andrei Abramov for reporting a 17-step linear trail and its
+   implications for keystream bias.
 
 Authors' Addresses
 
