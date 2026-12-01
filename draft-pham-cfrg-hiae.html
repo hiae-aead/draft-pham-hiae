@@ -1785,27 +1785,26 @@ UpdateEnc(mi)
 </div>
 <p id="section-3.4.2.2-2">The <code>UpdateEnc</code> function extends the basic <code>Update</code> function to provide encryption.<a href="#section-3.4.2.2-2" class="pilcrow">¶</a></p>
 <p id="section-3.4.2.2-3">It absorbs a plaintext block while simultaneously generating the corresponding ciphertext block through an additional XOR with <code>Rotl40(S9)</code>.<a href="#section-3.4.2.2-3" class="pilcrow">¶</a></p>
-<p id="section-3.4.2.2-4">Rotating <code>S9</code> left by 40 bits (5 bytes) breaks AES column alignment across steps to prevent low-weight linear keystream biases without altering the internal state update.<a href="#section-3.4.2.2-4" class="pilcrow">¶</a></p>
-<p id="section-3.4.2.2-5">Inputs:<a href="#section-3.4.2.2-5" class="pilcrow">¶</a></p>
+<p id="section-3.4.2.2-4">Inputs:<a href="#section-3.4.2.2-4" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-3.4.2.2-6.1">
-                <p id="section-3.4.2.2-6.1.1"><code>mi</code>: a 128-bit block to be encrypted.<a href="#section-3.4.2.2-6.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-3.4.2.2-5.1">
+                <p id="section-3.4.2.2-5.1.1"><code>mi</code>: a 128-bit block to be encrypted.<a href="#section-3.4.2.2-5.1.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
-<p id="section-3.4.2.2-7">Outputs:<a href="#section-3.4.2.2-7" class="pilcrow">¶</a></p>
+<p id="section-3.4.2.2-6">Outputs:<a href="#section-3.4.2.2-6" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-3.4.2.2-8.1">
-                <p id="section-3.4.2.2-8.1.1"><code>ci</code>: the encrypted 128-bit block.<a href="#section-3.4.2.2-8.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-3.4.2.2-7.1">
+                <p id="section-3.4.2.2-7.1.1"><code>ci</code>: the encrypted 128-bit block.<a href="#section-3.4.2.2-7.1.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
-<p id="section-3.4.2.2-9">Modifies:<a href="#section-3.4.2.2-9" class="pilcrow">¶</a></p>
+<p id="section-3.4.2.2-8">Modifies:<a href="#section-3.4.2.2-8" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-3.4.2.2-10.1">
-                <p id="section-3.4.2.2-10.1.1"><code>{S0, ...S15}</code>: the state.<a href="#section-3.4.2.2-10.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-3.4.2.2-9.1">
+                <p id="section-3.4.2.2-9.1.1"><code>{S0, ...S15}</code>: the state.<a href="#section-3.4.2.2-9.1.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
-<p id="section-3.4.2.2-11">Steps:<a href="#section-3.4.2.2-11" class="pilcrow">¶</a></p>
-<div class="lang-pseudocode sourcecode" id="section-3.4.2.2-12">
+<p id="section-3.4.2.2-10">Steps:<a href="#section-3.4.2.2-10" class="pilcrow">¶</a></p>
+<div class="lang-pseudocode sourcecode" id="section-3.4.2.2-11">
 <pre>
   t = AESL(S0 ^ S1) ^ mi
  ci = t ^ Rotl40(S9)
@@ -1816,7 +1815,7 @@ S13 = S13 ^ mi
 Rol()
 
 return ci
-</pre><a href="#section-3.4.2.2-12" class="pilcrow">¶</a>
+</pre><a href="#section-3.4.2.2-11" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
