@@ -451,8 +451,6 @@ The `UpdateEnc` function extends the basic `Update` function to provide encrypti
 
 It absorbs a plaintext block while simultaneously generating the corresponding ciphertext block through an additional XOR with `Rotl40(S9)`.
 
-Rotating `S9` left by 40 bits (5 bytes) breaks AES column alignment across steps to prevent low-weight linear keystream biases without altering the internal state update.
-
 Inputs:
 
 - `mi`: a 128-bit block to be encrypted.
