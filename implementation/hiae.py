@@ -150,6 +150,11 @@ def xor_bytes(a: bytes, b: bytes) -> bytes:
     return bytes(x ^ y for x, y in zip(a, b))
 
 
+def rotl40(block: bytes) -> bytes:
+    """Rotate a 128-bit block, read as a little-endian integer, left by 40 bits"""
+    return block[11:] + block[:11]
+
+
 def le64(n: int) -> bytes:
     """Convert integer to 8-byte little-endian representation"""
     return struct.pack("<Q", n)
@@ -244,7 +249,7 @@ class HiAE:
     def update_enc(self, mi: bytes) -> bytes:
         """Update function with encryption"""
         t = xor_bytes(aesl(xor_bytes(self.state[0], self.state[1])), mi)
-        ci = xor_bytes(t, self.state[9])
+        ci = xor_bytes(t, rotl40(self.state[9]))
         self.state[0] = xor_bytes(aesl(self.state[13]), t)
         self.state[3] = xor_bytes(self.state[3], mi)
         self.state[13] = xor_bytes(self.state[13], mi)
@@ -253,7 +258,7 @@ class HiAE:
 
     def update_dec(self, ci: bytes) -> bytes:
         """Update function with decryption"""
-        t = xor_bytes(ci, self.state[9])
+        t = xor_bytes(ci, rotl40(self.state[9]))
         mi = xor_bytes(aesl(xor_bytes(self.state[0], self.state[1])), t)
         self.state[0] = xor_bytes(aesl(self.state[13]), t)
         self.state[3] = xor_bytes(self.state[3], mi)
@@ -311,7 +316,7 @@ class HiAE:
         # Step 1: Recover keystream
         ks = xor_bytes(
             xor_bytes(aesl(xor_bytes(self.state[0], self.state[1])), zero_pad(cn, 128)),
-            self.state[9],
+            rotl40(self.state[9]),
         )
 
         # Step 2: Construct full ciphertext block
