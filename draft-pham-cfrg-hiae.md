@@ -1502,6 +1502,16 @@ Input Block:  00112233445566778899aabbccddeeff
 Output Block: 6379e6d9f467fb76ad063cf4d2eb8aa3
 ~~~
 
+## Rotl40 Function Example
+
+The Rotl40 function rotates a 128-bit block, interpreted as a little-endian integer, left by 40 bits (5 bytes).
+
+~~~
+Input Block:  00112233445566778899aabbccddeeff
+
+Output Block: bbccddeeff00112233445566778899aa
+~~~
+
 ## Initialize Function Example
 
 The Initialize function sets up the initial state from the key and nonce.
