@@ -447,7 +447,11 @@ Rol()
 UpdateEnc(mi)
 ~~~
 
-The `UpdateEnc` function extends the basic `Update` function to provide encryption. It absorbs a plaintext block while simultaneously generating the corresponding ciphertext block through an additional XOR with `Rotl40(S9)`, a rotation of state block S9.
+The `UpdateEnc` function extends the basic `Update` function to provide encryption.
+
+It absorbs a plaintext block while simultaneously generating the corresponding ciphertext block through an additional XOR with `Rotl40(S9)`.
+
+Rotating `S9` left by 40 bits (5 bytes) breaks AES column alignment across steps to prevent low-weight linear keystream biases without altering the internal state update.
 
 Inputs:
 
@@ -823,8 +827,7 @@ Usage constraints:
 
 It is important to note that the encryption security assumes the attacker cannot successfully forge messages through repeated trials {{HiAE-Clarification}}.
 
-A known statistical attack can distinguish HiAE's output from random data, but requires an impractical amount of known plaintext and ciphertext.
-This result does not establish a key-recovery or forgery attack.
+Rotating `S9` with `Rotl40` in the keystream function breaks AES column alignment across steps, preventing low-weight linear trails and keystream biases.
 
 Finally, HiAE is assumed to be secure against key-committing attacks at the birthday bound security level (64 bits), but it is not secure in the context-committing setting.
 
@@ -843,7 +846,7 @@ HiAE is assumed to be secure against the following attacks:
 5. State-Recovery Attack:
     * Guess-and-Determine Attack: The time complexity of the guess-and-determine attack cannot be lower than 2<sup>256</sup>.
     * Algebraic Attack: The system of equations to recover HiAE states cannot be solved with time complexity lower than 2<sup>256</sup>.
-6. Linear Bias: The attack described in {{classic-setting}} requires an impractical amount of data.
+6. Linear Bias: Mitigated by the `Rotl40(S9)` keystream rotation, which breaks AES column alignment across steps.
 7. Key-Committing Attacks: Secure in the FROB, CMT-1, and CMT-2 models at the birthday bound security level.
 8. Context-Committing Attacks: Security is not claimed in the CMT-3 model.
 
@@ -905,6 +908,7 @@ ARM processors with NEON SIMD extensions can efficiently compute `AESL(x^y)` and
 
 - `XAESL(x, y)`: Computes `AESL(x^y)` in a single fused operation (assembly instruction `AESE ∘ AESMC`, or equivalently C intrinsic `vaesmcq_u8(vaeseq_u8(x, y))`)
 - `XOR3(x, y, z)`: Computes `x^y^z` in a single three-way XOR instruction (assembly instruction `EOR3`, or equivalently C intrinsic `veor3q_u8(x, y, z)`)
+- `Rotl40(x)`: Computes the 5-byte left rotation in a single instruction (assembly instruction `EXT`, or equivalently C intrinsic `vextq_u8(x, x, 11)`)
 
 #### ARM-Optimized Update Function
 
@@ -1012,9 +1016,10 @@ return mn
 
 ### Intel AES-NI Optimizations
 
-Intel processors with AES-NI can efficiently compute `AESL(y)^z` patterns. We can define the following additional function:
+Intel processors with AES-NI can efficiently compute `AESL(y)^z` patterns. We can define the following additional functions:
 
 - `AESLX(y, z)`: Computes `AESL(y) ^ z` using a single instruction (assembly instruction `AESENC`, or equivalently C intrinsic `_mm_aesenc_si128(y, z)`)
+- `Rotl40(x)`: Computes the 5-byte left rotation in a single instruction (assembly instruction `PALIGNR`, or equivalently C intrinsic `_mm_alignr_epi8(x, x, 11)`)
 
 #### Intel-Optimized Update Function
 
@@ -1059,8 +1064,9 @@ Intel-optimized implementation:
 
 ~~~ pseudocode
 UpdateEnc_Intel(mi)
- ci = AESLX(S0 ^ S1, mi ^ Rotl40(S9))
-  t = ci ^ Rotl40(S9)
+  r = Rotl40(S9)
+ ci = AESLX(S0 ^ S1, mi ^ r)
+  t = ci ^ r
  S0 = AESLX(S13, t)
  S3 =  S3 ^ mi
 S13 = S13 ^ mi
